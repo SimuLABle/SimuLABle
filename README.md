@@ -54,10 +54,6 @@ npm run start --workspace=frontend
 
 Git Flow: `master` tracks production, `develop` is the integration branch, `feature/*` branches off and back into `develop`, `release/*` branches off `develop` into `master` for final checks before a release, and `hotfix/*` branches off `master` directly for urgent fixes.
 
-## Roadmap
-
-Short version: entity/migration and a real hello-world job flow between `backend` and `engine-service` come next, then tests, then the standalone `engine-cli` with cross-platform builds, then the `viewer`, then Docker Compose for the full local stack. See `docs/project-roadmap.md` for the full phase-by-phase plan.
-
 ## Authors
 
 Built as part of a BUT3 SAE project by a team of three.
