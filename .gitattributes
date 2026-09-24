@@ -1,0 +1,96 @@
+# ------------------------------------------------
+# General - normalize line endings for anything detected as text,
+# leave everything else (binaries) untouched. Everything below is
+# either a refinement of this or an explicit binary/text override.
+# ------------------------------------------------
+*                 text=auto
+
+# ------------------------------------------------
+# Rust
+# ------------------------------------------------
+*.rs              text diff=rust
+*.toml            text diff=toml
+# Kept diffable on purpose (unlike JS lockfiles below): Cargo.lock is
+# compact enough to actually review dependency-version bumps in a PR diff.
+Cargo.lock        text
+
+# ------------------------------------------------
+# JS / TS (frontend/, viewer/)
+# ------------------------------------------------
+*.js              text
+*.mjs             text
+*.cjs             text
+*.jsx             text
+*.ts              text
+*.tsx             text
+*.json            text
+*.css             text diff=css
+*.html            text diff=html
+
+package.json      text eol=lf
+package-lock.json text eol=lf -diff
+yarn.lock         text -diff
+pnpm-lock.yaml    text eol=lf -diff
+
+# RC/config files (.eslintrc, .prettierrc, etc.)
+*.*rc             text
+.editorconfig     text
+
+# Fixes GitHub syntax highlighting for JSON-with-comments files
+tsconfig.json     linguist-language=JSON-with-Comments
+.vscode/*.json    linguist-language=JSON-with-Comments
+
+# ------------------------------------------------
+# Shell / scripts
+# ------------------------------------------------
+*.sh              text eol=lf
+*.bash            text eol=lf
+*.fish            text eol=lf
+Justfile          text eol=lf
+Makefile          text
+Dockerfile        text
+
+# ------------------------------------------------
+# YAML (GitHub Actions, docker-compose)
+# ------------------------------------------------
+*.yml             text
+*.yaml            text
+
+# ------------------------------------------------
+# Docs
+# ------------------------------------------------
+*.md              text diff=markdown
+*.txt             text
+LICENSE           text
+README*           text
+# lets `git diff` show extracted text instead of "Binary files differ".
+*.pdf             diff=astextplain
+*.odt             diff=astextplain
+
+# ------------------------------------------------
+# Graphics - treat raster as binary, SVG as text (it's just XML)
+# ------------------------------------------------
+*.png             binary
+*.jpg             binary
+*.jpeg            binary
+*.gif             binary
+*.ico             binary
+*.webp            binary
+*.svg             text
+
+# ------------------------------------------------
+# Archives / compiled binaries - safety net in case one is ever
+# force-added despite .gitignore; never expect these to be tracked.
+# ------------------------------------------------
+*.zip             binary
+*.tar.gz          binary
+*.exe             binary
+*.dll             binary
+*.so              binary
+*.dylib           binary
+
+# ------------------------------------------------
+# Repo housekeeping - exclude from `git archive` exports
+# ------------------------------------------------
+.gitattributes    export-ignore
+.gitignore        export-ignore

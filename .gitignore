@@ -1,0 +1,109 @@
+# ────────────────────────────────────────────────
+# ENVIRONMENT VARIABLES & SECRETS
+# ────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+*.secret
+*.secrets
+*.token
+*_keys
+*_secrets
+*_tokens
+.credential*
+
+# ────────────────────────────────────────────────
+# CERTIFICATES & KEYS (cheap insurance, keep even if unused today)
+# ────────────────────────────────────────────────
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# ────────────────────────────────────────────────
+# DATABASE FILES (Postgres/sqlite-relevant only)
+# ────────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+*.dump
+
+# ────────────────────────────────────────────────
+# RUST / CARGO
+# ────────────────────────────────────────────────
+target/
+**/target/
+
+# ────────────────────────────────────────────────
+# NODE / NPM WORKSPACES (frontend/, viewer/)
+# ────────────────────────────────────────────────
+node_modules/
+.npm/
+.pnpm-store/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# build outputs
+dist/
+build/
+.vite/
+.angular/
+.eslintcache
+.prettiercache
+.stylelintcache
+*.tsbuildinfo
+
+# ────────────────────────────────────────────────
+# LOGS
+# ────────────────────────────────────────────────
+*.log
+logs/
+
+# ────────────────────────────────────────────────
+# DOCKER
+# ────────────────────────────────────────────────
+*.pid
+
+# ────────────────────────────────────────────────
+# IDE - VSCode (allowlist the shared project config)
+# ────────────────────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Zed / Helix: neither typically writes per-project dotfiles that need
+# ignoring. If you later add a tracked .zed/settings.json, no ignore needed.
+
+# ────────────────────────────────────────────────
+# OS-SPECIFIC
+# ────────────────────────────────────────────────
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+.fuse_hidden*
+
+# macOS
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
