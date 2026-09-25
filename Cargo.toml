@@ -11,3 +11,6 @@ description = "SimuLABle, une plateforme de développement et d'apprentissage po
 axum = "0.8"
 tokio = { version = "1", features = ["full"] }
 sea-orm = { version = "2.0", features = [ "sqlx-postgres", "runtime-tokio-rustls", "macros", "with-uuid" ] }
+
+[workspace.lints.rust]
+warnings = "deny"
