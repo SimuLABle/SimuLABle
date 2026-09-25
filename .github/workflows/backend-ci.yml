@@ -10,11 +10,11 @@ concurrency:
 on:
   push:
     branches: [ develop, "feature/*", "release/*", "hotfix/*" ]
-    paths: [ "Cargo.*", "crates/**" ]
+    paths: [ "crates/**", "Cargo.toml", "Cargo.lock" ]
   pull_request:
     branches: [ develop ]
     types: [ opened, synchronize, reopened ]
-    paths: [ "Cargo.*", "crates/**" ]
+    paths: [ "crates/**", "Cargo.toml", "Cargo.lock" ]
 
 env:
   CARGO_TERM_COLOR: always
