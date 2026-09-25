@@ -9,10 +9,9 @@ concurrency:
 
 on:
   push:
-    branches: [ develop, "feature/*", "release/*", "hotfix/*" ]
     paths: [ "crates/**", "Cargo.toml", "Cargo.lock", ".github/workflows/backend-ci.yml" ]
   pull_request:
-    branches: [ develop ]
+    branches: [ master, develop ]
     types: [ opened, synchronize, reopened ]
     paths: [ "crates/**", "Cargo.toml", "Cargo.lock", ".github/workflows/backend-ci.yml" ]
 
