@@ -81,9 +81,6 @@ logs/
 !.vscode/extensions.json
 !.vscode/*.code-snippets
 
-# Zed / Helix: neither typically writes per-project dotfiles that need
-# ignoring. If you later add a tracked .zed/settings.json, no ignore needed.
-
 # ────────────────────────────────────────────────
 # OS-SPECIFIC
 # ────────────────────────────────────────────────
