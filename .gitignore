@@ -1,12 +1,8 @@
 # ────────────────────────────────────────────────
 # ENVIRONMENT VARIABLES & SECRETS
 # ────────────────────────────────────────────────
-.env
 .env.local
 .env.*.local
-.env.development
-.env.production
-.env.test
 
 *.secret
 *.secrets
