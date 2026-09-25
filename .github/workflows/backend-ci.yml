@@ -10,11 +10,11 @@ concurrency:
 on:
   push:
     branches: [ develop, "feature/*", "release/*", "hotfix/*" ]
-    paths: [ "crates/**", "Cargo.toml", "Cargo.lock" ]
+    paths: [ "crates/**", "Cargo.toml", "Cargo.lock", ".github/workflows/backend-ci.yml" ]
   pull_request:
     branches: [ develop ]
     types: [ opened, synchronize, reopened ]
-    paths: [ "crates/**", "Cargo.toml", "Cargo.lock" ]
+    paths: [ "crates/**", "Cargo.toml", "Cargo.lock", ".github/workflows/backend-ci.yml" ]
 
 env:
   CARGO_TERM_COLOR: always
