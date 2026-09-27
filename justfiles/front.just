@@ -5,6 +5,7 @@ set working-directory := '..'
 set shell := ["powershell.exe", "-NoLogo", "-Command"]
 
 [default]
+[doc('(default if no recipe provided)')]
 npm-run *COMMAND:
     npm run {{ COMMAND }}
 
