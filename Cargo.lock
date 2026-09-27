@@ -612,6 +612,7 @@ name = "db"
 version = "0.0.0"
 dependencies = [
  "sea-orm",
+ "tokio",
 ]
 
 [[package]]
