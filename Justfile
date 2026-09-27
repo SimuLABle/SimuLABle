@@ -21,3 +21,5 @@ alias bc := back::check
 alias bt := back::test
 
 alias d := docker
+alias ddb := docker::database
+alias dpga := docker::pgadmin
