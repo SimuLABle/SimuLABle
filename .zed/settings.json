@@ -1,5 +1,8 @@
 {
   "languages": {
+    "Rust": {
+      "tab_size": 4,
+    },
     "Just": {
       "tab_size": 4
     }
