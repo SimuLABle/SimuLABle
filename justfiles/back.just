@@ -13,13 +13,13 @@ alias b := build
 build RELEASE='' VERBOSE='':
     cargo build --workspace {{ RELEASE }} {{ VERBOSE }}
 
-alias r := run
+alias s := start
 [arg('RELEASE', long='release', short='r', value='--release')]
-run RELEASE='' BINARY='':
+start RELEASE='' BINARY='':
     cargo run {{ RELEASE }} --bin {{ BINARY }}
 
-alias c := check
-check:
+alias l := lint
+lint:
     cargo clippy --workspace --all-targets --all-features
 
 alias t := test

@@ -21,8 +21,8 @@ alias ft := front::test
 
 alias b := back
 alias bb := back::build
-alias br := back::run
-alias bc := back::check
+alias bs := back::start
+alias bl := back::lint
 alias bt := back::test
 
 alias d := docker
