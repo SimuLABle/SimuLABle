@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:17
+    restart: on-failure:3
+    ports:
+      - ${DATABASE_PORT:-5432}:5432
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-dev_db}
+      POSTGRES_USER: ${DATABASE_USER:-dev}
+      POSTGRES_PASSWORD: ${DATABASE_PASS:-dev}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # - ./database:/docker-entrypoint-initdb.d:ro,Z
+    healthcheck:
+      test: ["CMD-SHELL", "sh -c 'pg_isready -U ${DATABASE_USER:-dev} -d ${DATABASE_NAME:-dev_db}'"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks: [db_net]
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-dev@dev.dev}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-dev}
+    ports:
+      - ${PG_ADMIN_PORT:-9999}:80
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    networks: [db_net]
+
+volumes:
+  db_data:
+  pgadmin_data:
+
+networks:
+  db_net:
+    driver: bridge
+    internal: true
