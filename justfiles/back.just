@@ -21,4 +21,4 @@ lint:
 
 alias t := test
 test:
-    cargo test --workspace --verbose
+    cargo test --workspace
