@@ -4,9 +4,6 @@ set working-directory := '..'
 [windows]
 set shell := ["powershell.exe", "-NoLogo", "-Command"]
 
-cargo *COMMAND:
-    cargo {{ COMMAND }}
-
 alias b := build
 [arg('RELEASE', long='release', short='r', value='--release')]
 [arg('VERBOSE', long='verbose', short='v', value='--verbose')]
