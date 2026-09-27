@@ -40,4 +40,3 @@ volumes:
 networks:
   db_net:
     driver: bridge
-    internal: true
