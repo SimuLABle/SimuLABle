@@ -13,6 +13,11 @@ up: front::install back::build
 alias f := front
 alias fi := front::install
 alias fng := front::angular
+alias fb := front::build
+alias fs := front::start
+alias fw := front::watch
+alias fl := front::lint
+alias ft := front::test
 
 alias b := back
 alias bb := back::build
