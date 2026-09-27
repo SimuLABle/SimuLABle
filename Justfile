@@ -16,5 +16,8 @@ alias fng := front::angular
 
 alias b := back
 alias bb := back::build
+alias br := back::run
+alias bc := back::check
+alias bt := back::test
 
 alias d := docker
