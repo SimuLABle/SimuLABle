@@ -9,13 +9,14 @@ cargo *COMMAND:
     cargo {{ COMMAND }}
 
 alias b := build
-[arg('FLAGS', pattern='--verbose|(-r|--release)')]
-build *FLAGS:
-    cargo build --workspace {{ FLAGS }}
+[arg('RELEASE', long='release', short='r', value='--release')]
+[arg('VERBOSE', long='verbose', short='v', value='--verbose')]
+build RELEASE='' VERBOSE='':
+    cargo build --workspace {{ RELEASE }} {{ VERBOSE }}
 
 alias r := run
 [arg('RELEASE', long='release', short='r', value='--release')]
-run BINARY='' *RELEASE:
+run RELEASE='' BINARY='':
     cargo run {{ RELEASE }} --bin {{ BINARY }}
 
 alias c := check
