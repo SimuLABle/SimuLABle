@@ -1,8 +1,6 @@
-set default-list
-set working-directory := '..'
+import 'common.just'
 
-[windows]
-set shell := ["powershell.exe", "-NoLogo", "-Command"]
+set working-directory := '..'
 
 alias db := database
 database +ACTIONS='up':

@@ -1,7 +1,4 @@
-set default-list
-
-[windows]
-set shell := ["powershell.exe", "-NoLogo", "-Command"]
+import 'justfiles/common.just'
 
 mod front 'justfiles/front.just'
 mod back 'justfiles/back.just'
