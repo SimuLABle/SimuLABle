@@ -16,7 +16,8 @@ alias c := cargo
 cargo +COMMAND='help':
     cargo {{ COMMAND }}
 
-alias r := run
+cicd: lint build test
+
 [parallel]
 build: front::build back::build
 
