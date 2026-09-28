@@ -16,6 +16,10 @@ alias c := cargo
 cargo +COMMAND='help':
     cargo {{ COMMAND }}
 
+alias r := run
+[parallel]
+run: front::start (back::start 'backend') (back::start 'engine-service')
+
 alias f := front
 alias fi := front::install
 alias fng := front::angular
