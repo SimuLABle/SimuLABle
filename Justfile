@@ -18,7 +18,16 @@ cargo +COMMAND='help':
 
 alias r := run
 [parallel]
-run: front::start (back::start 'backend') (back::start 'engine-service')
+build: front::build back::build
+
+[parallel]
+start: front::start (back::start 'backend') (back::start 'engine-service')
+
+[parallel]
+lint: front::lint back::lint
+
+[parallel]
+test: front::test back::test
 
 alias f := front
 alias fi := front::install
