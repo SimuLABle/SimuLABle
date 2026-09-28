@@ -33,4 +33,4 @@ lint:
 alias t := test
 [arg('WATCH', long='watch', short='w', value='--watch=true')]
 test WATCH='':
-    npm run test --workspace=frontend -- --watch=false {{ WATCH }}
+    npx --workspace=frontend ng test --watch=false {{ WATCH }}
