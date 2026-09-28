@@ -31,5 +31,6 @@ lint:
     npm run lint --workspace=frontend
 
 alias t := test
-test:
-    npm run test --workspace=frontend
+[arg('WATCH', long='watch', short='w', value='--watch=true')]
+test WATCH='':
+    npm run test --workspace=frontend -- --watch=false {{ WATCH }}
