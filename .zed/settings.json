@@ -1,12 +1,3 @@
 {
-  "languages": {
-    "Rust": {
-      "tab_size": 4,
-    },
-    "Just": {
-      "tab_size": 4
-    }
-  },
   "format_on_save": "modifications_if_available",
-  "tab_size": 2,
 }
