@@ -17,6 +17,7 @@ cargo +COMMAND='help':
     cargo {{ COMMAND }}
 
 cicd: lint build test
+    @printf '{{ GREEN }}Success:{{ RESET }} Your code passed! You may commit now :D\n'
 
 [parallel]
 build: front::build back::build
