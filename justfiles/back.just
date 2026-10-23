@@ -18,5 +18,6 @@ lint:
     cargo clippy --workspace --all-targets --all-features
 
 alias t := test
-test:
-    cargo test --workspace
+[arg('ENGINE', long='engine', short='e', value='-p engine-core --lib')]
+test ENGINE='':
+    cargo test --workspace {{ ENGINE }}
