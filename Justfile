@@ -2,6 +2,7 @@ import 'justfiles/common.just'
 
 mod front 'justfiles/front.just'
 mod back 'justfiles/back.just'
+mod database 'justfiles/database.just'
 mod docker 'justfiles/docker.just'
 
 [parallel]
@@ -45,6 +46,9 @@ alias bb := back::build
 alias bs := back::start
 alias bl := back::lint
 alias bt := back::test
+
+alias db := database
+alias dbu := database::url
 
 alias d := docker
 alias ddb := docker::database
