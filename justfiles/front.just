@@ -9,6 +9,7 @@ alias i := install
 [arg('SAVE-DEV', long='save-dev', short='D', value='--save-dev')]
 install SAVE-DEV='' *PACKAGES:
     npm i {{ SAVE-DEV }} {{ PACKAGES }} --workspace=frontend
+    npm run copy-taiga-icons --workspace=frontend
 
 alias ng := angular
 angular *COMMAND:

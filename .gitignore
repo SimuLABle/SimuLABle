@@ -43,6 +43,7 @@ target/
 # NODE / NPM WORKSPACES (frontend/, viewer/)
 # ────────────────────────────────────────────────
 node_modules/
+frontend/public/assets/taiga-ui/icons/*
 .npm/
 .pnpm-store/
 npm-debug.log*
