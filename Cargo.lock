@@ -384,6 +384,7 @@ name = "backend"
 version = "0.0.0"
 dependencies = [
  "axum",
+ "db",
  "sea-orm",
  "serde",
  "serde_json",
@@ -719,6 +720,14 @@ dependencies = [
  "darling_core",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "db"
+version = "0.0.0"
+dependencies = [
+ "sea-orm",
+ "thiserror",
 ]
 
 [[package]]
@@ -1540,6 +1549,7 @@ dependencies = [
 name = "migration"
 version = "0.0.0"
 dependencies = [
+ "db",
  "sea-orm-migration",
  "tokio",
 ]
