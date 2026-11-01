@@ -49,6 +49,9 @@ alias bt := back::test
 
 alias db := database
 alias dbu := database::url
+alias dbm := database::migrate
+alias dbr := database::refresh
+alias dbf := database::fresh
 
 alias d := docker
 alias ddb := docker::database
