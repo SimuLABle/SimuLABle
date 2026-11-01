@@ -384,7 +384,6 @@ name = "backend"
 version = "0.0.0"
 dependencies = [
  "axum",
- "db",
  "sea-orm",
  "serde",
  "serde_json",
