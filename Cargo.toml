@@ -9,11 +9,19 @@ description = "SimuLABle, une plateforme de développement et d'apprentissage po
 
 [workspace.dependencies]
 axum = "0.8"
-tokio = { version = "1.5", features = [ "full" ] }
-sea-orm = { version = "2.0", features = [ "sqlx-postgres", "runtime-tokio-rustls", "macros", "with-uuid", "with-json", "with-chrono", "with-ipnetwork" ] }
+tokio = { version = "1.5", features = ["full"] }
+sea-orm = { version = "2.0", features = [
+  "sqlx-postgres",
+  "runtime-tokio-rustls",
+  "macros",
+  "with-uuid",
+  "with-json",
+  "with-chrono",
+  "with-ipnetwork",
+] }
 rhai = "1.26"
-uuid = { version = "1.28", features = [ "v4" ] }
-serde = { version = "1", features = [ "derive" ] }
+uuid = { version = "1.28", features = ["v4"] }
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 tracing = "0.1"
