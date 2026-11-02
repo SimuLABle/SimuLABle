@@ -10,7 +10,7 @@ SimuLABle, une plateforme de développement et d'apprentissage pour les automate
 | Frontend | Angular |
 | Backend (data API) | Axum + SeaORM |
 | Simulation engine | Axum service, backed by a framework-free `engine-core` lib |
-| Database | PostgreSQL (not wired up yet) |
+| Database | PostgreSQL |
 | Branching | Git Flow (`master` / `develop` / `feature/*` / `release/*` / `hotfix/*`) |
 
 ## Repo structure
@@ -29,13 +29,46 @@ SimuLABle/
 
 ## Getting started
 
-**Prerequisites**: Rust (stable, 2024 edition) and Cargo, Node.js + npm.
+**Prerequisites**: 
+- Rust (stable, 2024 edition) and Cargo
+- Node.js + npm
+- Docker + Compose plugin (or PostgreSQL directly)
+- Just
 
 ```bash
-# clone, then from the repo root:
+# install the command runner in order not to have to fight with commands
+cargo install just
+```
+
+First, clone the repo using :
+```bash
+git clone https://github.com/ElPotatoCorp/SimuLABle.git
+```
+
+```bash
+just i # internally does both the commands below
+```
+**OR**
+```bash
 npm install               # installs frontend deps (npm workspaces)
 cargo build --workspace   # builds all Rust crates
 ```
+
+Launch the database first:
+```bash
+just ddb # alias: docker db
+```
+**OR**
+```bash
+docker compose --env-file .env.database -f compose.db.yml up db
+```
+
+Run back + front:
+```bash
+just start
+```
+
+**OR**
 
 Run the backend:
 ```bash
@@ -47,8 +80,6 @@ Run the frontend:
 ```bash
 npm run start --workspace=frontend
 ```
-
-`db` isn't runnable standalone yet; it has no live database to connect to until Postgres + `entity`/`migration` are in place.
 
 ## Branching model
 
