@@ -727,6 +727,7 @@ version = "0.0.0"
 dependencies = [
  "sea-orm",
  "thiserror",
+ "uuid",
 ]
 
 [[package]]
