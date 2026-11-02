@@ -384,7 +384,7 @@ name = "backend"
 version = "0.0.0"
 dependencies = [
  "axum",
- "db",
+ "entity",
  "sea-orm",
  "serde",
  "serde_json",
@@ -723,15 +723,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "db"
-version = "0.0.0"
-dependencies = [
- "sea-orm",
- "thiserror",
- "uuid",
-]
-
-[[package]]
 name = "deranged"
 version = "0.5.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -834,6 +825,13 @@ dependencies = [
  "axum",
  "engine-core",
  "tokio",
+]
+
+[[package]]
+name = "entity"
+version = "0.0.0"
+dependencies = [
+ "sea-orm",
 ]
 
 [[package]]
@@ -1550,7 +1548,7 @@ dependencies = [
 name = "migration"
 version = "0.0.0"
 dependencies = [
- "db",
+ "entity",
  "sea-orm-migration",
  "tokio",
 ]

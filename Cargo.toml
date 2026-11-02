@@ -2,7 +2,7 @@
 resolver = "3"
 members = [
   "crates/backend",
-  "crates/db",
+  "crates/entity",
   "crates/migration",
   "crates/engine-core",
   "crates/engine-service",
