@@ -40,11 +40,12 @@ SimuLABle/
 cargo install just
 ```
 
-First, clone the repo using :
+First, clone the repo using:
 ```bash
 git clone https://github.com/ElPotatoCorp/SimuLABle.git
 ```
 
+Then, install the dependencies:
 ```bash
 just i # internally does both the commands below
 ```
