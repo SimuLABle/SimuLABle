@@ -3,35 +3,35 @@ import 'common.just'
 set working-directory := '..'
 
 run *COMMAND:
-    npm run {{ COMMAND }} --workspace=frontend
+    npm --prefix=frontend run {{ COMMAND }}
 
 alias i := install
+[arg('LEGACY', long='legacy-peer-deps', short='L', value='--legacy-peer-deps')]
 [arg('SAVE-DEV', long='save-dev', short='D', value='--save-dev')]
-install SAVE-DEV='' *PACKAGES:
-    npm i {{ SAVE-DEV }} {{ PACKAGES }} --workspace=frontend
-    npm run copy-taiga-icons --workspace=frontend
+install SAVE-DEV='' LEGACY='' *PACKAGES:
+    npm --prefix=frontend i {{ SAVE-DEV }} {{ LEGACY }} {{ PACKAGES }}
 
 alias ng := angular
 angular *COMMAND:
-    npm run ng {{ COMMAND }} --workspace=frontend
+    npm --prefix=frontend run ng {{ COMMAND }}
 
 alias b := build
 build:
-    npm run build --workspace=frontend
+    npm --prefix=frontend run build
 
 alias s := start
 start:
-    npm run start --workspace=frontend
+    npm --prefix=frontend run start
 
 alias w := watch
 watch:
-    npm run watch --workspace=frontend
+    npm --prefix=frontend run watch
 
 alias l := lint
 lint:
-    npm run lint --workspace=frontend
+    npm --prefix=frontend run lint
 
 alias t := test
 [arg('WATCH', long='watch', short='w', value='--watch=true')]
 test WATCH='':
-    npx --workspace=frontend ng test --watch=false {{ WATCH }}
+    npx --prefix=frontend ng test --watch=false {{ WATCH }}
