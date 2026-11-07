@@ -34,4 +34,4 @@ lint:
 alias t := test
 [arg('WATCH', long='watch', short='w', value='--watch=true')]
 test WATCH='':
-    npx --prefix=frontend ng test --watch=false {{ WATCH }}
+    cd frontend && npx ng test --watch=false {{ WATCH }}
