@@ -9,11 +9,11 @@ concurrency:
 
 on:
   push:
-    paths: [ "frontend/**", "package.json", "package-lock.json", ".github/workflows/frontend-ci.yml" ]
+    paths: [ "frontend/**", ".github/workflows/frontend-ci.yml" ]
   pull_request:
     branches: [ master, develop ]
     types: [ opened, synchronize, reopened ]
-    paths: [ "frontend/**", "package.json", "package-lock.json", ".github/workflows/frontend-ci.yml" ]
+    paths: [ "frontend/**", ".github/workflows/frontend-ci.yml" ]
 
 jobs:
   check:
@@ -24,9 +24,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run lint --workspace=frontend
-      - run: npm run build --workspace=frontend
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --prefix=frontend
+      - run: npm run lint --prefix=frontend
+      - run: npm run build --prefix=frontend
 
   test:
     if: >-
@@ -41,5 +42,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run test --workspace=frontend -- --watch=false
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --prefix=frontend
+      - run: npm run test --prefix=frontend -- --watch=false
