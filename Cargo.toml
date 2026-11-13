@@ -33,4 +33,7 @@ thiserror = "2"
 tracing = "0.1"
 
 [workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
 warnings = "deny"
