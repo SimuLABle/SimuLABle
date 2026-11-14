@@ -8,10 +8,10 @@ set dotenv-filename := ['.env', '.env.local', '.env.database', '.env.database.lo
 [windows]
 set shell := ["powershell.exe", "-NoLogo", "-Command"]
 
-RESET := '\033[0m'
-RED := '\033[31m'
-GREEN := '\033[32m'
-YELLOW := '\033[33m'
-BLUE := '\033[34m'
-CYAN := '\033[36m'
-BOLD := '\033[1m'
+export RESET := '\033[0m'
+export RED := '\033[31m'
+export GREEN := '\033[32m'
+export YELLOW := '\033[33m'
+export BLUE := '\033[34m'
+export CYAN := '\033[36m'
+export BOLD := '\033[1m'

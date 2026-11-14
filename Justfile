@@ -9,8 +9,8 @@ mod docker 'justfiles/docker.just'
 up: front::install back::build
 
 alias n := npm
-npm FRONTEND='' +COMMAND='help':
-    npm --prefix=frontend {{ COMMAND }} {{ FRONTEND }}
+npm +COMMAND='help':
+    npm --prefix=frontend {{ COMMAND }}
 
 alias c := cargo
 cargo +COMMAND='help':
