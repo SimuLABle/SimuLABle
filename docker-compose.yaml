@@ -1,0 +1,40 @@
+include:
+  - compose.db.yml
+
+services:
+  dev-env:
+    build:
+      context: .
+      target: dev-env
+      dockerfile: Dockerfile
+    image: simulable/dev-env:latest
+    container_name: simulable-dev-env
+    stdin_open: true
+    tty: true
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+      - "4200:4200"
+    volumes:
+      - .:/workspace:cached,z
+      - cargo-registry:/home/node/.cargo/registry
+      - cargo-git:/home/node/.cargo/git
+      - cargo-target:/home/node/target
+    networks: [dev_net]
+
+  db:
+    container_name: simulable-dev-env-db
+    networks: [dev_net]
+
+  pgadmin:
+    container_name: simulable-dev-env-pgadmin
+    networks: [dev_net]
+
+volumes:
+  cargo-registry:
+  cargo-git:
+  cargo-target:
+
+networks:
+  dev_net:
+    driver: bridge

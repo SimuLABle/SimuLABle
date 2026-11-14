@@ -15,3 +15,7 @@ export YELLOW := '\033[33m'
 export BLUE := '\033[34m'
 export CYAN := '\033[36m'
 export BOLD := '\033[1m'
+
+[private]
+_require-host:
+    @[ "${DOCKERIZED:-0}" != 1 ] || { printf 'You cannot do this action while being in the dev env.\n' >&2; exit 1; }

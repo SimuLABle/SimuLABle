@@ -2,7 +2,7 @@ import 'common.just'
 
 set working-directory := '..'
 
-generate_url := 'postgres://${DATABASE_USER}:${DATABASE_PASS}@127.0.0.1:${DATABASE_PORT}/${DATABASE_NAME}'
+generate_url := 'postgres://${DATABASE_USER}:${DATABASE_PASS}@${DATABASE_HOST:-127.0.0.1}:${DATABASE_PORT}/${DATABASE_NAME}'
 
 alias u := url
 @url:

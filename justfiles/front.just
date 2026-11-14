@@ -21,7 +21,7 @@ build:
 
 alias s := start
 start:
-    npm --prefix=frontend run start
+    npm --prefix=frontend run start -- --host ${FRONTEND_HOST:-127.0.0.1} --port ${FRONTEND_PORT:-4200}
 
 alias w := watch
 watch:

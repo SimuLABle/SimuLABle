@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:17
+    container_name: simulable-db
     restart: on-failure:3
     ports:
       - ${DATABASE_PORT:-5432}:5432
@@ -20,6 +21,7 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4:latest
+    container_name: simulable-pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-dev@dev.dev}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-dev}
