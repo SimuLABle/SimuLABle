@@ -46,6 +46,7 @@ tsconfig.json     linguist-language=JSON-with-Comments
 *.sh              text eol=lf
 *.bash            text eol=lf
 *.fish            text eol=lf
+*.just            text eol=lf
 Justfile          text eol=lf
 Makefile          text
 Dockerfile        text
