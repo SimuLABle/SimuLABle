@@ -10,9 +10,10 @@ build: _require-host
 
 alias u := up
 [arg('DETACH', short='d', value='-d')]
-[arg('IN', long='in', short='i', value='-d && docker exec -it simulable-dev-env sh')]
+[arg('IN', long='in', short='i', value='docker exec -it simulable-dev-env sh')]
 up DETACH='' IN='': _require-host build
-    docker compose up {{ DETACH }} {{ IN }}
+    docker compose up {{ DETACH }} {{ if DETACH == '' && IN != '' { '-d' } }}
+    {{ IN }}
 
 alias d := down
 [arg('VOLUME', short='v', value='-v')]
