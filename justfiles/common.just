@@ -7,6 +7,8 @@ set dotenv-filename := ['.env', '.env.local', '.env.database', '.env.database.lo
 
 [windows]
 set shell := ["powershell.exe", "-NoLogo", "-Command"]
+[windows]
+set script-interpreter := ["powershell.exe", "-NoLogo", "-Command"]
 
 export RESET := '\033[0m'
 export RED := '\033[31m'
