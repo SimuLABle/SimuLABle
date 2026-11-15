@@ -32,6 +32,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+      - uses: ./.github/actions/setup-icu
       - uses: Swatinem/rust-cache@v2
 
       - name: Lint
@@ -51,6 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
+      - uses: ./.github/actions/setup-icu
       - uses: Swatinem/rust-cache@v2
 
       - name: Test
