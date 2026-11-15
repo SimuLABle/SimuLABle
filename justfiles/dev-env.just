@@ -12,7 +12,7 @@ alias u := up
 [arg('DETACH', short='d', value='-d')]
 [arg('IN', long='in', short='i', value='docker exec -it simulable-dev-env sh')]
 up DETACH='' IN='': _require-host build
-    docker compose up {{ DETACH }} {{ if DETACH == '' && IN != '' { '-d' } }}
+    docker compose up {{ if DETACH != '' || IN != '' { '-d' } }}
     {{ IN }}
 
 alias d := down
