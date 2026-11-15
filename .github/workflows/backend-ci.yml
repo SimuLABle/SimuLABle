@@ -35,7 +35,12 @@ jobs:
       - name: Clippy
         run: cargo clippy --workspace --all-targets --all-features
 
-  build-and-test:
+      - name: Lint
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --all-features --locked
+
+  test:
     if: >-
       github.event_name == 'pull_request' ||
       github.ref_name == 'main' ||
