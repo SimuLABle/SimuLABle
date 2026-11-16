@@ -20,21 +20,9 @@ services:
       - cargo-registry:/home/node/.cargo/registry
       - cargo-git:/home/node/.cargo/git
       - cargo-target:/home/node/target
-    networks: [dev_net]
-
-  db:
-    container_name: simulable-dev-env-db
-    networks: [dev_net]
-
-  pgadmin:
-    container_name: simulable-dev-env-pgadmin
-    networks: [dev_net]
+    networks: [db_net]
 
 volumes:
   cargo-registry:
   cargo-git:
   cargo-target:
-
-networks:
-  dev_net:
-    driver: bridge
