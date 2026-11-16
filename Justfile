@@ -5,6 +5,7 @@ mod back 'justfiles/back.just'
 mod database 'justfiles/database.just'
 mod docker 'justfiles/docker.just'
 mod dev-env 'justfiles/dev-env.just'
+mod generate 'justfiles/generate.just'
 
 [parallel]
 up: front::install back::build

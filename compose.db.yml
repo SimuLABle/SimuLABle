@@ -1,7 +1,6 @@
 services:
   db:
-    image: postgres:17
-    container_name: simulable-db
+    image: postgres:18
     restart: on-failure:3
     ports:
       - ${DATABASE_PORT:-5432}:5432
@@ -10,7 +9,7 @@ services:
       POSTGRES_USER: ${DATABASE_USER:-dev}
       POSTGRES_PASSWORD: ${DATABASE_PASS:-dev}
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/postgresql
       # - ./database:/docker-entrypoint-initdb.d:ro,Z
     healthcheck:
       test: ["CMD-SHELL", "sh -c 'pg_isready -U ${DATABASE_USER:-dev} -d ${DATABASE_NAME:-dev_db}'"]

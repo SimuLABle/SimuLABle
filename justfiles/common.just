@@ -5,6 +5,9 @@ set lists
 
 set dotenv-filename := ['.env', '.env.local', '.env.database', '.env.database.local', '.env.test', '.env.test.local']
 
+[unix]
+export RUST_ICU_MAJOR_VERSION_NUMBER := `pkg-config --modversion icu-uc | cut -d. -f1`
+
 [windows]
 set shell := ["powershell.exe", "-NoLogo", "-Command"]
 [windows]

@@ -9,39 +9,51 @@ concurrency:
 
 on:
   push:
-    paths: [ "crates/**", "Cargo.toml", "Cargo.lock", ".github/workflows/backend-ci.yml" ]
+    branches: ["**"]
+    paths: &paths
+      - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/backend-ci.yml"
   pull_request:
-    branches: [ master, develop ]
-    types: [ opened, synchronize, reopened ]
-    paths: [ "crates/**", "Cargo.toml", "Cargo.lock", ".github/workflows/backend-ci.yml" ]
+    branches: [main, develop]
+    paths: *paths
 
 env:
   CARGO_TERM_COLOR: always
+  RUSTFLAGS: -Dwarnings
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+      - uses: ./.github/actions/setup-icu
       - uses: Swatinem/rust-cache@v2
-      - name: Clippy
-        run: cargo clippy --workspace --all-targets --all-features
 
-  build-and-test:
+      - name: Lint
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --all-features --locked
+
+  test:
     if: >-
       github.event_name == 'pull_request' ||
+      github.ref_name == 'main' ||
       github.ref_name == 'develop' ||
       startsWith(github.ref_name, 'release/') ||
       startsWith(github.ref_name, 'hotfix/')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
+      - uses: ./.github/actions/setup-icu
       - uses: Swatinem/rust-cache@v2
-      - name: Build
-        run: cargo build --workspace --verbose
+
       - name: Test
-        run: cargo test --workspace --verbose
+        run: cargo test --workspace --locked

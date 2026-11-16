@@ -14,7 +14,9 @@ start BINARY RELEASE='':
     cargo run {{ RELEASE }} --bin {{ BINARY }}
 
 alias l := lint
+[env('RUSTFLAGS', '-Dwarnings')]
 lint:
+    cargo fmt --all --check
     cargo clippy --workspace --all-targets --all-features
 
 alias t := test
