@@ -1494,6 +1494,8 @@ name = "engine-core"
 version = "0.0.0"
 dependencies = [
  "rhai",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -3321,6 +3323,7 @@ dependencies = [
  "num-traits",
  "once_cell",
  "rhai_codegen",
+ "serde",
  "smallvec",
  "smartstring",
  "thin-vec",
