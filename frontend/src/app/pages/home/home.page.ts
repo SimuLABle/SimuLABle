@@ -1,18 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TuiButton } from '@taiga-ui/core';
+import { ThemeService } from '../../shared/services/theme.service';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [TuiButton],
-  template: `
-    <h1 class="text-2xl font-semibold">Home</h1>
-
-    <button tuiButton appearance="primary" size="xs">Mon bouton Taiga-UI</button>
-
-    <button appearance="accent" tuiButton type="button" iconStart="@tui.square-filled" size="m">
-      Stop
-    </button>
-  `,
+  imports: [TuiButton, RouterLink],
+  templateUrl: './home.page.html',
 })
-export class HomePage { }
+export class HomePage {
+  protected readonly darkMode = inject(ThemeService).darkMode;
+}
