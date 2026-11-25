@@ -10,7 +10,7 @@ build RELEASE='' VERBOSE='':
 
 alias s := start
 [arg('RELEASE', long='release', short='r', value='--release')]
-start RELEASE='' BINARY='':
+start BINARY='' RELEASE='':
     cargo run {{ RELEASE }} --bin {{ BINARY }}
 
 alias l := lint
