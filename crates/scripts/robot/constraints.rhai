@@ -200,7 +200,7 @@ fn render(step) {
 
     entities.push(#{
         id: "robot",
-        type: "square",
+        type: "circle",
         x: start_x + (robot_x * spacing),
         y: start_y + (robot_y * spacing),
         fill: "#3498db",
