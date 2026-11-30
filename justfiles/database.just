@@ -11,7 +11,7 @@ alias u := url
 
 alias m := migrate
 migrate *COMMAND:
-    cargo run --bin migration -- --database-url {{ generate_url }} {{ COMMAND }}
+    cargo run --manifest-path backend/Cargo.toml --bin migration -- --database-url {{ generate_url }} {{ COMMAND }}
 
 alias s := status
 status: (migrate 'status')
