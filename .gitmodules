@@ -4,3 +4,6 @@
 [submodule "backend"]
 	path = backend
 	url = https://github.com/SimuLABle/backend.git
+[submodule "engine"]
+	path = engine
+	url = https://github.com/SimuLABle/engine.git
