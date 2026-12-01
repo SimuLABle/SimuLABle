@@ -1,4 +1,11 @@
-import 'common.just'
+set default-list
+
+[windows]
+@_require-host:
+
+[unix]
+@_require-host:
+    [ "${DOCKERIZED:-0}" != 1 ] || { printf 'You cannot do this action while being in the dev env.\n' >&2; exit 1; }
 
 set working-directory := '..'
 

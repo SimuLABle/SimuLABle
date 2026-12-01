@@ -1,12 +1,20 @@
-import 'common.just'
+set default-list
 
-set working-directory := '..'
+set unstable
+set lists
+
+[windows]
+@_require-host:
+
+[unix]
+@_require-host:
+    [ "${DOCKERIZED:-0}" != 1 ] || { printf 'You cannot do this action while being in the dev env.\n' >&2; exit 1; }
 
 alias b := build
-[cache(inputs='Dockerfile')]
+[cache(inputs='Dockerfile.dev')]
 [script]
 build: _require-host
-    docker build --tag simulable/dev-env .
+    docker build --tag simulable/dev-env -f Dockerfile.dev ..
 
 alias u := up
 [arg('DETACH', short='d', value='-d')]

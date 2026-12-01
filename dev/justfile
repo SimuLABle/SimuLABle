@@ -1,0 +1,15 @@
+mod docker
+mod env
+
+alias d := docker
+alias ddb := docker::database
+alias dpga := docker::pgadmin
+
+alias e := env
+alias eb := env::build
+alias eu := env::up
+alias ed := env::down
+alias ei := env::in
+alias eo := env::out
+alias ecd := env::clear-data
+alias ecc := env::clear-cache

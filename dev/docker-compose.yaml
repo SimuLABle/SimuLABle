@@ -4,19 +4,18 @@ include:
 services:
   dev-env:
     build:
-      context: .
       target: dev-env
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
     image: simulable/dev-env:latest
     container_name: simulable-dev-env
     stdin_open: true
     tty: true
     ports:
-      - "3000:3000"
-      - "3001:3001"
-      - "4200:4200"
+      - "${DEV_ENV_FRONTEND_PORT:-4200}:4200"
+      - "${DEV_ENV_BACKEND_PORT:-3000}:3000"
+      - "${DEV_ENV_ENGINE_PORT:-3001}:3001"
     volumes:
-      - .:/workspace:cached,z
+      - ..:/workspace:cached,z
       - cargo-registry:/home/node/.cargo/registry
       - cargo-git:/home/node/.cargo/git
       - cargo-target:/home/node/target

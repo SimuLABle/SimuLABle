@@ -1,8 +1,7 @@
 mod frontend
 mod backend
 mod engine
-mod docker 'justfiles/docker.just'
-mod dev-env 'justfiles/dev-env.just'
+mod dev
 
 [windows]
 set shell := ["powershell.exe", "-NoLogo", "-Command"]
@@ -47,16 +46,3 @@ alias dbu := backend::database::url
 alias dbm := backend::database::migrate
 alias dbr := backend::database::refresh
 alias dbf := backend::database::fresh
-
-alias d := docker
-alias ddb := docker::database
-alias dpga := docker::pgadmin
-
-alias de := dev-env
-alias deb := dev-env::build
-alias deu := dev-env::up
-alias ded := dev-env::down
-alias dei := dev-env::in
-alias deo := dev-env::out
-alias decd := dev-env::clear-data
-alias decc := dev-env::clear-cache
