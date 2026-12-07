@@ -5,7 +5,7 @@ services:
     ports:
       - ${DATABASE_PORT:-5432}:5432
     environment:
-      POSTGRES_DB: ${DATABASE_NAME:-dev_db}
+      POSTGRES_DB: ${DATABASE_NAME:-simulable}
       POSTGRES_USER: ${DATABASE_USER:-dev}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-dev}
     volumes:

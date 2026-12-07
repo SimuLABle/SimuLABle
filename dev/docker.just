@@ -1,5 +1,10 @@
 set default-list
 
+set unstable
+set lists
+
+set dotenv-filename := ["docker.env.example", "docker.env"]
+
 [windows]
 @_require-host:
 
