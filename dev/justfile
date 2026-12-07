@@ -1,3 +1,5 @@
+set default-list
+
 mod docker
 mod env
 
